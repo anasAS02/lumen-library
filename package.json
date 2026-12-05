@@ -1,0 +1,22 @@
+{
+  "name": "lumen-library",
+  "private": true,
+  "version": "1.0.0",
+  "description": "A 3D night/day library: real books on shelves, a window with sun and moon, and books that open and flip in 3D.",
+  "workspaces": ["apps/*"],
+  "scripts": {
+    "dev": "concurrently -n api,web -c blue,magenta \"npm:dev:api\" \"npm:dev:web\"",
+    "dev:api": "npm run start:dev -w @lumen/api",
+    "dev:web": "npm run dev -w @lumen/web",
+    "build": "npm run build -w @lumen/api && npm run build -w @lumen/web",
+    "typecheck": "npm run typecheck -w @lumen/api && npm run typecheck -w @lumen/web",
+    "test": "npm test -w @lumen/api && npm test -w @lumen/web",
+    "db:up": "docker compose up -d db",
+    "db:migrate": "npm run prisma:migrate -w @lumen/api",
+    "db:seed": "npm run prisma:seed -w @lumen/api",
+    "sync:data": "node scripts/sync-data.mjs"
+  },
+  "devDependencies": {
+    "concurrently": "^9.0.1"
+  }
+}
