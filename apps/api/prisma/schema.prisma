@@ -1,0 +1,86 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+model Section {
+  id        Int    @id @default(autoincrement())
+  slug      String @unique
+  name      String
+  tagline   String
+  hue       Int
+  sortOrder Int    @default(0)
+  books     Book[]
+}
+
+model Book {
+  id          Int     @id @default(autoincrement())
+  slug        String  @unique
+  title       String
+  author      String
+  authorYears String?
+  authorBio   String
+  year        Int
+  yearLabel   String
+  language    String
+  tagline     String
+  summary     String
+  themes      String[]
+  whyRead     String
+  excerpt     String? // public-domain opening lines only
+  position    Int     @default(0)
+  sectionId   Int
+  section     Section @relation(fields: [sectionId], references: [id], onDelete: Cascade)
+
+  favorites Favorite[]
+  progress  Progress[]
+  notes     Note[]
+
+  @@index([sectionId, position])
+}
+
+/// Anonymous visitor, identified by a UUID the browser generates and keeps.
+model Visitor {
+  id        String   @id @db.Uuid
+  createdAt DateTime @default(now())
+
+  favorites Favorite[]
+  progress  Progress[]
+  notes     Note[]
+}
+
+model Favorite {
+  visitorId String   @db.Uuid
+  bookId    Int
+  createdAt DateTime @default(now())
+  visitor   Visitor  @relation(fields: [visitorId], references: [id], onDelete: Cascade)
+  book      Book     @relation(fields: [bookId], references: [id], onDelete: Cascade)
+
+  @@id([visitorId, bookId])
+}
+
+model Progress {
+  visitorId String   @db.Uuid
+  bookId    Int
+  page      Int
+  updatedAt DateTime @updatedAt
+  visitor   Visitor  @relation(fields: [visitorId], references: [id], onDelete: Cascade)
+  book      Book     @relation(fields: [bookId], references: [id], onDelete: Cascade)
+
+  @@id([visitorId, bookId])
+}
+
+model Note {
+  visitorId String   @db.Uuid
+  bookId    Int
+  text      String
+  updatedAt DateTime @updatedAt
+  visitor   Visitor  @relation(fields: [visitorId], references: [id], onDelete: Cascade)
+  book      Book     @relation(fields: [bookId], references: [id], onDelete: Cascade)
+
+  @@id([visitorId, bookId])
+}

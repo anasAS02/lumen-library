@@ -1,0 +1,772 @@
+{
+  "sections": [
+    {
+      "slug": "classics",
+      "name": "Classics",
+      "tagline": "Stories that outlived their centuries.",
+      "hue": 8,
+      "books": [
+        {
+          "slug": "pride-and-prejudice",
+          "title": "Pride and Prejudice",
+          "author": "Jane Austen",
+          "authorYears": "1775–1817",
+          "authorBio": "English novelist who finished six novels about the gentry, all published anonymously in her lifetime. Her irony made everyday social life a serious subject for fiction.",
+          "year": 1813,
+          "yearLabel": "1813",
+          "language": "English",
+          "tagline": "Manners, money and a very slow-burning romance.",
+          "summary": "Elizabeth Bennet, one of five sisters, spars with the proud Mr Darcy while her family hunts for suitable marriages in Regency England. First impressions prove wrong in both directions.",
+          "themes": [
+            "Class",
+            "Marriage",
+            "First impressions"
+          ],
+          "whyRead": "Its wit still lands, and its sentences are some of the most precisely built in English.",
+          "excerpt": "It is a truth universally acknowledged, that a single man in possession of a good fortune, must be in want of a wife.",
+          "position": 0
+        },
+        {
+          "slug": "moby-dick",
+          "title": "Moby-Dick",
+          "author": "Herman Melville",
+          "authorYears": "1819–1891",
+          "authorBio": "American novelist and former sailor whose sea years fed his fiction. Moby-Dick sold poorly at first and became a canonical American novel only in the 20th century.",
+          "year": 1851,
+          "yearLabel": "1851",
+          "language": "English",
+          "tagline": "A whaling voyage that swallows everything, from obsession to encyclopedia.",
+          "summary": "Ishmael joins the whaling ship Pequod, whose captain Ahab is bent on hunting the white whale that took his leg. The voyage becomes a meditation on obsession, labor and the sea.",
+          "themes": [
+            "Obsession",
+            "Fate",
+            "Nature"
+          ],
+          "whyRead": "It is both an adventure and a strange encyclopedia, and nothing else reads quite like it.",
+          "excerpt": "Call me Ishmael.",
+          "position": 1
+        },
+        {
+          "slug": "frankenstein",
+          "title": "Frankenstein",
+          "author": "Mary Shelley",
+          "authorYears": "1797–1851",
+          "authorBio": "English writer who began Frankenstein as a teenager during a summer at Lake Geneva. She was the daughter of Mary Wollstonecraft and William Godwin.",
+          "year": 1818,
+          "yearLabel": "1818",
+          "language": "English",
+          "tagline": "A scientist makes life, then walks away from it.",
+          "summary": "Victor Frankenstein builds a living creature from assembled parts and abandons it in horror. The creature, rejected by everyone, turns toward revenge.",
+          "themes": [
+            "Responsibility",
+            "Creation",
+            "Isolation"
+          ],
+          "whyRead": "Often called the first science fiction novel, it still frames how we argue about technology.",
+          "excerpt": "You will rejoice to hear that no disaster has accompanied the commencement of an enterprise which you have regarded with such evil forebodings.",
+          "position": 2
+        },
+        {
+          "slug": "jane-eyre",
+          "title": "Jane Eyre",
+          "author": "Charlotte Brontë",
+          "authorYears": "1816–1855",
+          "authorBio": "English novelist and eldest of the Brontë sisters, who published under the name Currer Bell. Jane Eyre made her famous almost immediately.",
+          "year": 1847,
+          "yearLabel": "1847",
+          "language": "English",
+          "tagline": "An orphan insists on being treated as an equal.",
+          "summary": "Jane grows up unloved, becomes a governess at Thornfield Hall and falls for its secretive master, Mr Rochester. A buried secret forces her to choose between love and self-respect.",
+          "themes": [
+            "Independence",
+            "Morality",
+            "Love"
+          ],
+          "whyRead": "Jane's first-person voice feels startlingly modern and direct.",
+          "excerpt": "There was no possibility of taking a walk that day.",
+          "position": 3
+        },
+        {
+          "slug": "great-expectations",
+          "title": "Great Expectations",
+          "author": "Charles Dickens",
+          "authorYears": "1812–1870",
+          "authorBio": "Victorian novelist who published most of his work in weekly or monthly installments. He became one of the most widely read authors of his time.",
+          "year": 1861,
+          "yearLabel": "1861",
+          "language": "English",
+          "tagline": "A poor boy is given a fortune and a lesson.",
+          "summary": "Pip, a blacksmith’s apprentice, receives money from a secret benefactor and sets out to become a gentleman. His rise exposes who he is willing to leave behind.",
+          "themes": [
+            "Ambition",
+            "Class",
+            "Guilt"
+          ],
+          "whyRead": "Dickens at his tightest: one narrator, one plot and a famously good reveal.",
+          "excerpt": "My father’s family name being Pirrip, and my Christian name Philip, my infant tongue could make of both names nothing longer or more explicit than Pip.",
+          "position": 4
+        },
+        {
+          "slug": "dorian-gray",
+          "title": "The Picture of Dorian Gray",
+          "author": "Oscar Wilde",
+          "authorYears": "1854–1900",
+          "authorBio": "Irish writer and playwright known for his wit and for plays such as The Importance of Being Earnest. Dorian Gray is his only novel.",
+          "year": 1890,
+          "yearLabel": "1890",
+          "language": "English",
+          "tagline": "A portrait ages so its owner does not have to.",
+          "summary": "After a painter captures his beauty, young Dorian Gray wishes the portrait would age in his place, and the wish comes true. Free to indulge himself, he watches the canvas record the cost.",
+          "themes": [
+            "Vanity",
+            "Corruption",
+            "Art"
+          ],
+          "whyRead": "A slim, epigram-filled novel about what a pleasure-first life actually costs.",
+          "excerpt": "The studio was filled with the rich odour of roses, and when the strong summer wind stirred amidst the trees of the garden, there came through the open door the heavy scent of the lilac, or the more delicate perfume of the pink-flowering thorn.",
+          "position": 5
+        }
+      ]
+    },
+    {
+      "slug": "scifi",
+      "name": "Science Fiction & Fantasy",
+      "tagline": "Other worlds, near futures, and how we got there.",
+      "hue": 212,
+      "books": [
+        {
+          "slug": "dune",
+          "title": "Dune",
+          "author": "Frank Herbert",
+          "authorYears": "1920–1986",
+          "authorBio": "American author and journalist who spent years researching ecology and religion before writing Dune. It won a Hugo and the first Nebula Award for best novel.",
+          "year": 1965,
+          "yearLabel": "1965",
+          "language": "English",
+          "tagline": "Spice, sand and the politics of prophecy.",
+          "summary": "Paul Atreides' family takes control of the desert planet Arrakis, the only source of a spice that makes interstellar travel possible. Betrayal sends Paul into the desert and toward a destiny he fears.",
+          "themes": [
+            "Power",
+            "Ecology",
+            "Prophecy"
+          ],
+          "whyRead": "World-building so dense it feels like history, with an ecology that drives the plot.",
+          "excerpt": null,
+          "position": 0
+        },
+        {
+          "slug": "the-hobbit",
+          "title": "The Hobbit",
+          "author": "J.R.R. Tolkien",
+          "authorYears": "1892–1973",
+          "authorBio": "English philologist and Oxford professor who built whole languages before writing stories for them. The Hobbit led to The Lord of the Rings.",
+          "year": 1937,
+          "yearLabel": "1937",
+          "language": "English",
+          "tagline": "A homebody is dragged into a dragon’s lair.",
+          "summary": "Bilbo Baggins, a comfortable hobbit, is recruited by the wizard Gandalf and thirteen dwarves to reclaim treasure from the dragon Smaug. Along the way he finds a ring and unexpected courage.",
+          "themes": [
+            "Courage",
+            "Home",
+            "Greed"
+          ],
+          "whyRead": "A warm, funny adventure that also set the template for modern fantasy.",
+          "excerpt": null,
+          "position": 1
+        },
+        {
+          "slug": "foundation",
+          "title": "Foundation",
+          "author": "Isaac Asimov",
+          "authorYears": "1920–1992",
+          "authorBio": "Russian-born American writer and biochemist who published hundreds of books across science and fiction. He is a central figure of 20th-century science fiction.",
+          "year": 1951,
+          "yearLabel": "1951",
+          "language": "English",
+          "tagline": "A mathematician predicts the fall of an empire.",
+          "summary": "Hari Seldon uses a science of mass behavior to foresee the collapse of the Galactic Empire and sets up a Foundation to shorten the dark age that follows. The book follows its first crises across generations.",
+          "themes": [
+            "History",
+            "Prediction",
+            "Science"
+          ],
+          "whyRead": "Big ideas about history and power told through quick, talky episodes.",
+          "excerpt": null,
+          "position": 2
+        },
+        {
+          "slug": "neuromancer",
+          "title": "Neuromancer",
+          "author": "William Gibson",
+          "authorYears": "b. 1948",
+          "authorBio": "American-Canadian writer who helped define the cyberpunk movement. Neuromancer won the Hugo, Nebula and Philip K. Dick awards.",
+          "year": 1984,
+          "yearLabel": "1984",
+          "language": "English",
+          "tagline": "A burnt-out hacker takes one last job in cyberspace.",
+          "summary": "Case, a hacker whose nervous system was damaged as punishment, is offered a cure in exchange for a run against a powerful artificial intelligence. The job pulls him through neon cities and the matrix.",
+          "themes": [
+            "Technology",
+            "Identity",
+            "Corporate power"
+          ],
+          "whyRead": "It shaped how we picture the internet, and the prose still feels cool and fast.",
+          "excerpt": null,
+          "position": 3
+        },
+        {
+          "slug": "left-hand-of-darkness",
+          "title": "The Left Hand of Darkness",
+          "author": "Ursula K. Le Guin",
+          "authorYears": "1929–2018",
+          "authorBio": "American author of science fiction, fantasy and essays, including the Earthsea books. She won the Hugo and Nebula awards for this novel.",
+          "year": 1969,
+          "yearLabel": "1969",
+          "language": "English",
+          "tagline": "An envoy on a winter planet where gender works differently.",
+          "summary": "Genly Ai is sent to the icy world of Gethen to persuade its people to join an interstellar league. The Gethenians have no fixed gender, and Genly must learn to trust a local politician.",
+          "themes": [
+            "Gender",
+            "Trust",
+            "Politics"
+          ],
+          "whyRead": "A patient, humane novel that uses science fiction to question what we assume is natural.",
+          "excerpt": null,
+          "position": 4
+        },
+        {
+          "slug": "nineteen-eighty-four",
+          "title": "Nineteen Eighty-Four",
+          "author": "George Orwell",
+          "authorYears": "1903–1950",
+          "authorBio": "Pen name of Eric Blair, an English writer, journalist and essayist. He also wrote Animal Farm and Homage to Catalonia.",
+          "year": 1949,
+          "yearLabel": "1949",
+          "language": "English",
+          "tagline": "Big Brother is watching, and rewriting the past.",
+          "summary": "Winston Smith works at the Ministry of Truth, altering records to match the Party's version of events. His secret attempts at private thought and love bring him into the Party's reach.",
+          "themes": [
+            "Surveillance",
+            "Truth",
+            "Power"
+          ],
+          "whyRead": "It gave us the vocabulary for propaganda and surveillance, and it still reads as urgent.",
+          "excerpt": null,
+          "position": 5
+        }
+      ]
+    },
+    {
+      "slug": "science",
+      "name": "Science & Nature",
+      "tagline": "How the universe, life and knowledge work.",
+      "hue": 158,
+      "books": [
+        {
+          "slug": "brief-history-of-time",
+          "title": "A Brief History of Time",
+          "author": "Stephen Hawking",
+          "authorYears": "1942–2018",
+          "authorBio": "English theoretical physicist at Cambridge, known for his work on black holes and for making physics accessible to a wide audience.",
+          "year": 1988,
+          "yearLabel": "1988",
+          "language": "English",
+          "tagline": "The universe, from the Big Bang to black holes, for general readers.",
+          "summary": "Hawking explains modern cosmology, including the expanding universe, black holes and the search for a unified theory, with almost no equations.",
+          "themes": [
+            "Cosmology",
+            "Time",
+            "Black holes"
+          ],
+          "whyRead": "A short route into the biggest questions in physics, written for non-specialists.",
+          "excerpt": null,
+          "position": 0
+        },
+        {
+          "slug": "cosmos",
+          "title": "Cosmos",
+          "author": "Carl Sagan",
+          "authorYears": "1934–1996",
+          "authorBio": "American astronomer and science communicator at Cornell. He helped design the Voyager Golden Record.",
+          "year": 1980,
+          "yearLabel": "1980",
+          "language": "English",
+          "tagline": "A guided tour of the universe and our place in it.",
+          "summary": "Based on the television series of the same name, the book moves from the origins of the universe to the lives of stars and the history of scientific thought.",
+          "themes": [
+            "Astronomy",
+            "Wonder",
+            "Scientific method"
+          ],
+          "whyRead": "It treats curiosity as the point and still carries an infectious sense of wonder.",
+          "excerpt": null,
+          "position": 1
+        },
+        {
+          "slug": "selfish-gene",
+          "title": "The Selfish Gene",
+          "author": "Richard Dawkins",
+          "authorYears": "b. 1941",
+          "authorBio": "British evolutionary biologist and former Oxford professor, known for his books and public advocacy of science.",
+          "year": 1976,
+          "yearLabel": "1976",
+          "language": "English",
+          "tagline": "Evolution, seen from the gene’s point of view.",
+          "summary": "Dawkins argues that genes, rather than individuals or species, are the units natural selection acts on, and he introduces the idea of the meme.",
+          "themes": [
+            "Evolution",
+            "Genes",
+            "Cooperation"
+          ],
+          "whyRead": "A clear, provocative restatement of Darwinian thinking that sparked decades of debate.",
+          "excerpt": null,
+          "position": 2
+        },
+        {
+          "slug": "origin-of-species",
+          "title": "On the Origin of Species",
+          "author": "Charles Darwin",
+          "authorYears": "1809–1882",
+          "authorBio": "English naturalist whose voyage on HMS Beagle shaped his thinking. He spent decades gathering evidence before publishing his theory.",
+          "year": 1859,
+          "yearLabel": "1859",
+          "language": "English",
+          "tagline": "The argument that rewired biology.",
+          "summary": "Darwin lays out evidence from breeders, fossils and wildlife for evolution by natural selection, building the case patiently over many chapters.",
+          "themes": [
+            "Natural selection",
+            "Evidence",
+            "Variation"
+          ],
+          "whyRead": "Reading the original shows how careful and modest the argument is.",
+          "excerpt": "When on board H.M.S. 'Beagle,' as naturalist, I was much struck with certain facts in the distribution of the inhabitants of South America, and in the geological relations of the present to the past inhabitants of that continent.",
+          "position": 3
+        },
+        {
+          "slug": "silent-spring",
+          "title": "Silent Spring",
+          "author": "Rachel Carson",
+          "authorYears": "1907–1964",
+          "authorBio": "American marine biologist and writer whose earlier books about the sea were also bestsellers.",
+          "year": 1962,
+          "yearLabel": "1962",
+          "language": "English",
+          "tagline": "A warning about pesticides that started a movement.",
+          "summary": "Carson documents how widespread pesticide use, especially DDT, harms birds, wildlife and ecosystems, and asks who decides which risks are acceptable.",
+          "themes": [
+            "Environment",
+            "Chemicals",
+            "Responsibility"
+          ],
+          "whyRead": "It is a model of clear science writing that changed public policy.",
+          "excerpt": null,
+          "position": 4
+        },
+        {
+          "slug": "structure-of-scientific-revolutions",
+          "title": "The Structure of Scientific Revolutions",
+          "author": "Thomas S. Kuhn",
+          "authorYears": "1922–1996",
+          "authorBio": "American physicist turned historian and philosopher of science.",
+          "year": 1962,
+          "yearLabel": "1962",
+          "language": "English",
+          "tagline": "Science advances in leaps, not just steps.",
+          "summary": "Kuhn argues that science alternates between long periods of normal work inside a shared framework and sudden shifts when that framework breaks down. The book popularized the phrase paradigm shift.",
+          "themes": [
+            "Paradigms",
+            "Change",
+            "Philosophy of science"
+          ],
+          "whyRead": "It changed how we talk about progress in science, in a short and readable book.",
+          "excerpt": null,
+          "position": 5
+        }
+      ]
+    },
+    {
+      "slug": "philosophy",
+      "name": "Philosophy & Mind",
+      "tagline": "Old questions, still open.",
+      "hue": 268,
+      "books": [
+        {
+          "slug": "meditations",
+          "title": "Meditations",
+          "author": "Marcus Aurelius",
+          "authorYears": "121–180",
+          "authorBio": "Roman emperor from 161 to 180 and a Stoic philosopher. Meditations was not written for publication.",
+          "year": 175,
+          "yearLabel": "c. 170–180 CE",
+          "language": "Greek",
+          "tagline": "A Roman emperor’s private notes on staying steady.",
+          "summary": "Written as personal reminders during military campaigns, the notes return again and again to duty, impermanence and controlling one’s own judgments.",
+          "themes": [
+            "Stoicism",
+            "Duty",
+            "Impermanence"
+          ],
+          "whyRead": "Short passages you can open anywhere, written by someone who never expected an audience.",
+          "excerpt": null,
+          "position": 0
+        },
+        {
+          "slug": "the-republic",
+          "title": "The Republic",
+          "author": "Plato",
+          "authorYears": "c. 428–c. 348 BCE",
+          "authorBio": "Athenian philosopher, student of Socrates and teacher of Aristotle, who founded the Academy.",
+          "year": -375,
+          "yearLabel": "c. 375 BCE",
+          "language": "Greek",
+          "tagline": "What would a just city, and a just person, look like?",
+          "summary": "Told as a conversation led by Socrates, it asks what justice is and designs an ideal city to answer. Along the way it offers the allegory of the cave.",
+          "themes": [
+            "Justice",
+            "Politics",
+            "Knowledge"
+          ],
+          "whyRead": "It is a founding text of Western political philosophy, written as lively dialogue.",
+          "excerpt": null,
+          "position": 1
+        },
+        {
+          "slug": "nicomachean-ethics",
+          "title": "Nicomachean Ethics",
+          "author": "Aristotle",
+          "authorYears": "384–322 BCE",
+          "authorBio": "Greek philosopher, student of Plato and tutor of Alexander the Great, who wrote on logic, biology, politics and more.",
+          "year": -340,
+          "yearLabel": "c. 340 BCE",
+          "language": "Greek",
+          "tagline": "How to live well, treated as a practical skill.",
+          "summary": "Aristotle argues that the goal of human life is flourishing, which is reached by building good habits and traits of character.",
+          "themes": [
+            "Virtue",
+            "Happiness",
+            "Habit"
+          ],
+          "whyRead": "A calm, practical guide to character that still shapes modern ethics.",
+          "excerpt": null,
+          "position": 2
+        },
+        {
+          "slug": "mans-search-for-meaning",
+          "title": "Man's Search for Meaning",
+          "author": "Viktor E. Frankl",
+          "authorYears": "1905–1997",
+          "authorBio": "Austrian neurologist and psychiatrist, founder of logotherapy, and a Holocaust survivor.",
+          "year": 1946,
+          "yearLabel": "1946",
+          "language": "German",
+          "tagline": "Finding purpose after the camps.",
+          "summary": "Psychiatrist Viktor Frankl recounts his experience in Nazi concentration camps and sets out logotherapy, the idea that people are driven by a search for meaning.",
+          "themes": [
+            "Meaning",
+            "Suffering",
+            "Resilience"
+          ],
+          "whyRead": "A short, serious book about how people endure the unendurable.",
+          "excerpt": null,
+          "position": 3
+        },
+        {
+          "slug": "myth-of-sisyphus",
+          "title": "The Myth of Sisyphus",
+          "author": "Albert Camus",
+          "authorYears": "1913–1960",
+          "authorBio": "French author and philosopher born in Algeria, who received the Nobel Prize in Literature in 1957.",
+          "year": 1942,
+          "yearLabel": "1942",
+          "language": "French",
+          "tagline": "Life has no given meaning. Live anyway.",
+          "summary": "Camus examines the absurd, the clash between our hunger for meaning and a silent universe, and argues for revolt and a full life over despair. He ends by imagining Sisyphus happy.",
+          "themes": [
+            "Absurdism",
+            "Freedom",
+            "Revolt"
+          ],
+          "whyRead": "A concise essay that makes a hard question feel direct and human.",
+          "excerpt": null,
+          "position": 4
+        },
+        {
+          "slug": "thinking-fast-and-slow",
+          "title": "Thinking, Fast and Slow",
+          "author": "Daniel Kahneman",
+          "authorYears": "1934–2024",
+          "authorBio": "Israeli-American psychologist who shared the 2002 Nobel Memorial Prize in Economic Sciences for work on judgment and decision-making.",
+          "year": 2011,
+          "yearLabel": "2011",
+          "language": "English",
+          "tagline": "Two systems of thought, and the mistakes they make.",
+          "summary": "Kahneman describes a fast, intuitive way of thinking and a slow, deliberate one, and shows how biases arise when we rely on the wrong one.",
+          "themes": [
+            "Bias",
+            "Decisions",
+            "Psychology"
+          ],
+          "whyRead": "It turns decades of research into examples you will recognize in your own choices.",
+          "excerpt": null,
+          "position": 5
+        }
+      ]
+    },
+    {
+      "slug": "history",
+      "name": "History & Lives",
+      "tagline": "Big sweeps of time and single voices.",
+      "hue": 36,
+      "books": [
+        {
+          "slug": "sapiens",
+          "title": "Sapiens: A Brief History of Humankind",
+          "author": "Yuval Noah Harari",
+          "authorYears": "b. 1976",
+          "authorBio": "Israeli historian at the Hebrew University of Jerusalem and author of popular histories.",
+          "year": 2011,
+          "yearLabel": "2011 (Hebrew), 2014 (English)",
+          "language": "Hebrew",
+          "tagline": "Seventy thousand years of humans in one sweep.",
+          "summary": "Harari traces the human story from early foragers through the agricultural and scientific revolutions, asking how shared beliefs like money and nations let strangers cooperate at scale.",
+          "themes": [
+            "Cooperation",
+            "Myth",
+            "Revolutions"
+          ],
+          "whyRead": "A sweeping, provocative overview that makes you question what you took as natural.",
+          "excerpt": null,
+          "position": 0
+        },
+        {
+          "slug": "guns-germs-and-steel",
+          "title": "Guns, Germs, and Steel",
+          "author": "Jared Diamond",
+          "authorYears": "b. 1937",
+          "authorBio": "American scientist and writer trained in physiology and later geography, and a professor at UCLA.",
+          "year": 1997,
+          "yearLabel": "1997",
+          "language": "English",
+          "tagline": "Why some societies ended up with power over others.",
+          "summary": "Diamond argues that geography, crops and animals, rather than innate differences, explain why some societies developed technology and disease resistance first.",
+          "themes": [
+            "Geography",
+            "Agriculture",
+            "Inequality"
+          ],
+          "whyRead": "A big-picture argument that is debated precisely because it is so ambitious.",
+          "excerpt": null,
+          "position": 1
+        },
+        {
+          "slug": "diary-of-a-young-girl",
+          "title": "The Diary of a Young Girl",
+          "author": "Anne Frank",
+          "authorYears": "1929–1945",
+          "authorBio": "German-born Jewish girl who wrote her diary while hiding in Amsterdam from 1942 to 1944. She died in Bergen-Belsen in 1945, and her father Otto Frank published the diary.",
+          "year": 1947,
+          "yearLabel": "1947",
+          "language": "Dutch",
+          "tagline": "Two years in hiding, in her own words.",
+          "summary": "Anne Frank writes about life in a secret annex in Amsterdam where her family hid from the Nazis, and about growing up, family tension and hope.",
+          "themes": [
+            "Hope",
+            "Family",
+            "Adolescence"
+          ],
+          "whyRead": "It is immediate and personal in a way textbooks cannot be.",
+          "excerpt": null,
+          "position": 2
+        },
+        {
+          "slug": "autobiography-of-malcolm-x",
+          "title": "The Autobiography of Malcolm X",
+          "author": "Malcolm X and Alex Haley",
+          "authorYears": "1925–1965",
+          "authorBio": "American Muslim minister and civil-rights figure who was assassinated in February 1965. The book was published later that year.",
+          "year": 1965,
+          "yearLabel": "1965",
+          "language": "English",
+          "tagline": "A life of reinvention, told to Alex Haley.",
+          "summary": "Malcolm X recounts his path from a troubled youth to prison, the Nation of Islam, and a changed outlook after his pilgrimage to Mecca. Alex Haley shaped the interviews into a book.",
+          "themes": [
+            "Identity",
+            "Racism",
+            "Transformation"
+          ],
+          "whyRead": "A candid account of change that is still widely read and debated.",
+          "excerpt": null,
+          "position": 3
+        },
+        {
+          "slug": "peloponnesian-war",
+          "title": "History of the Peloponnesian War",
+          "author": "Thucydides",
+          "authorYears": "c. 460–c. 400 BCE",
+          "authorBio": "Athenian historian and general who was exiled after a military failure and wrote his history during that exile.",
+          "year": -400,
+          "yearLabel": "c. 400 BCE",
+          "language": "Greek",
+          "tagline": "The war between Athens and Sparta, analyzed like a case study.",
+          "summary": "Thucydides, an Athenian general turned historian, narrates the war between Athens and Sparta and examines why states choose conflict, famously leaving the gods out of his explanations.",
+          "themes": [
+            "War",
+            "Power",
+            "Human nature"
+          ],
+          "whyRead": "Its analysis of fear, honor and interest is still used to think about international politics.",
+          "excerpt": null,
+          "position": 4
+        },
+        {
+          "slug": "muqaddimah",
+          "title": "The Muqaddimah",
+          "author": "Ibn Khaldun",
+          "authorYears": "1332–1406",
+          "authorBio": "Tunisian-born scholar and statesman who served courts across North Africa and Spain and spent his last decades in Cairo, where he taught and served as a judge.",
+          "year": 1377,
+          "yearLabel": "1377",
+          "language": "Arabic",
+          "tagline": "A North African scholar invents a science of history.",
+          "summary": "Ibn Khaldun's introduction to his world history explains how societies rise and fall, introducing ideas like asabiyyah (group solidarity) and the cycle of dynasties.",
+          "themes": [
+            "Society",
+            "Economics",
+            "Dynasties"
+          ],
+          "whyRead": "Often called a forerunner of sociology, it is strikingly modern in its method.",
+          "excerpt": null,
+          "position": 5
+        }
+      ]
+    },
+    {
+      "slug": "world",
+      "name": "World Voices",
+      "tagline": "Novels from Cairo, Macondo, Lagos and beyond.",
+      "hue": 332,
+      "books": [
+        {
+          "slug": "palace-walk",
+          "title": "Palace Walk",
+          "author": "Naguib Mahfouz",
+          "authorYears": "1911–2006",
+          "authorBio": "Egyptian novelist who won the Nobel Prize in Literature in 1988, the first Arabic-language writer to do so.",
+          "year": 1956,
+          "yearLabel": "1956 (Arabic)",
+          "language": "Arabic",
+          "tagline": "A Cairo family behind a strict father’s door.",
+          "summary": "The first volume of the Cairo Trilogy follows the household of al-Sayyid Ahmad Abd al-Jawad during the 1919 revolution. His family obeys him at home while his private life tells a different story.",
+          "themes": [
+            "Family",
+            "Tradition",
+            "Cairo"
+          ],
+          "whyRead": "A rich portrait of Cairo and a family under pressure from history.",
+          "excerpt": null,
+          "position": 0
+        },
+        {
+          "slug": "one-hundred-years-of-solitude",
+          "title": "One Hundred Years of Solitude",
+          "author": "Gabriel García Márquez",
+          "authorYears": "1927–2014",
+          "authorBio": "Colombian novelist and journalist who received the Nobel Prize in Literature in 1982.",
+          "year": 1967,
+          "yearLabel": "1967",
+          "language": "Spanish",
+          "tagline": "Seven generations of one family in a town called Macondo.",
+          "summary": "The Buendía family founds Macondo and watches it rise and decline, in a world where the miraculous and the ordinary sit side by side.",
+          "themes": [
+            "Time",
+            "Memory",
+            "Magical realism"
+          ],
+          "whyRead": "A landmark of magical realism that reads like a family legend.",
+          "excerpt": null,
+          "position": 1
+        },
+        {
+          "slug": "things-fall-apart",
+          "title": "Things Fall Apart",
+          "author": "Chinua Achebe",
+          "authorYears": "1930–2013",
+          "authorBio": "Nigerian novelist, poet and critic, often called the father of modern African literature.",
+          "year": 1958,
+          "yearLabel": "1958",
+          "language": "English",
+          "tagline": "A proud Igbo man faces a changing world.",
+          "summary": "Okonkwo is a respected leader in his Igbo village whose fear of weakness shapes his choices, until European missionaries and colonial rule arrive.",
+          "themes": [
+            "Colonialism",
+            "Tradition",
+            "Masculinity"
+          ],
+          "whyRead": "A foundational African novel in English that tells colonial history from the inside.",
+          "excerpt": null,
+          "position": 2
+        },
+        {
+          "slug": "season-of-migration-to-the-north",
+          "title": "Season of Migration to the North",
+          "author": "Tayeb Salih",
+          "authorYears": "1929–2009",
+          "authorBio": "Sudanese writer who worked in broadcasting, including for the BBC Arabic service, and later at UNESCO.",
+          "year": 1966,
+          "yearLabel": "1966 (Arabic)",
+          "language": "Arabic",
+          "tagline": "A returnee in Sudan meets a stranger with a dark past.",
+          "summary": "A narrator back in his Sudanese village after years in Europe meets Mustafa Sa'eed, who has a hidden history of his own in London. The book probes colonial legacy and identity.",
+          "themes": [
+            "Colonial legacy",
+            "Identity",
+            "Exile"
+          ],
+          "whyRead": "Short and unforgettable, it is regularly ranked among the best Arabic novels.",
+          "excerpt": null,
+          "position": 3
+        },
+        {
+          "slug": "midnights-children",
+          "title": "Midnight's Children",
+          "author": "Salman Rushdie",
+          "authorYears": "b. 1947",
+          "authorBio": "British-Indian novelist born in Bombay, whose work often mixes history and fantasy.",
+          "year": 1981,
+          "yearLabel": "1981",
+          "language": "English",
+          "tagline": "A boy born at India’s independence is linked to its fate.",
+          "summary": "Saleem Sinai is born at the exact moment India becomes independent and finds he shares telepathic links with other children born that hour. His story tracks the nation’s turbulent early decades.",
+          "themes": [
+            "Nationhood",
+            "Memory",
+            "Magical realism"
+          ],
+          "whyRead": "Exuberant, playful storytelling that won the Booker Prize.",
+          "excerpt": null,
+          "position": 4
+        },
+        {
+          "slug": "pedro-paramo",
+          "title": "Pedro Páramo",
+          "author": "Juan Rulfo",
+          "authorYears": "1917–1986",
+          "authorBio": "Mexican writer and photographer whose slim body of work, mainly one novel and one story collection, had outsized influence.",
+          "year": 1955,
+          "yearLabel": "1955",
+          "language": "Spanish",
+          "tagline": "A man goes to find his father in a town of whispers.",
+          "summary": "Juan Preciado travels to the ghostly town of Comala to fulfill his dying mother's request to find his father, and discovers a place where the dead still talk.",
+          "themes": [
+            "Death",
+            "Memory",
+            "Power"
+          ],
+          "whyRead": "A short, haunting novel that influenced later Latin American writers.",
+          "excerpt": null,
+          "position": 5
+        }
+      ]
+    }
+  ]
+}
