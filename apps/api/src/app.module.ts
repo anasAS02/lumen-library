@@ -5,6 +5,7 @@ import { SectionsModule } from './sections/sections.module';
 import { BooksModule } from './books/books.module';
 import { LibraryModule } from './library/library.module';
 import { HealthController } from './health/health.controller';
+import { MeModule } from './me/me.module';
 
 @Module({
   imports: [
@@ -13,6 +14,7 @@ import { HealthController } from './health/health.controller';
     SectionsModule,
     BooksModule,
     LibraryModule,
+    MeModule,
   ],
   controllers: [HealthController],
 })
