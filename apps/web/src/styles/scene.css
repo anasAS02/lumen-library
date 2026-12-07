@@ -1,0 +1,388 @@
+/* ---------- the room ---------- */
+.room {
+  position: relative;
+  min-height: 100svh;
+  padding: 92px clamp(14px, 3vw, 40px) 130px;
+  overflow: hidden;
+  isolation: isolate;
+}
+
+.wall-bg {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  transition: opacity 1.4s ease;
+}
+.wall-bg--day {
+  background:
+    radial-gradient(1100px 620px at 50% 0%, rgba(255, 255, 255, 0.5), transparent 70%),
+    repeating-linear-gradient(90deg, transparent 0 118px, rgba(0, 0, 0, 0.04) 118px 120px),
+    linear-gradient(#d3dcce, #b3bfb0);
+}
+.wall-bg--night {
+  background:
+    radial-gradient(900px 560px at 50% 0%, rgba(90, 120, 200, 0.2), transparent 70%),
+    repeating-linear-gradient(90deg, transparent 0 118px, rgba(255, 255, 255, 0.025) 118px 120px),
+    linear-gradient(#18223a, #0c1222);
+  opacity: 0;
+}
+.room[data-theme='night'] .wall-bg--night {
+  opacity: 1;
+}
+.room[data-theme='night'] .wall-bg--day {
+  opacity: 0;
+}
+
+.wall {
+  position: relative;
+  max-width: 1180px;
+  margin: 0 auto;
+  display: grid;
+  justify-items: center;
+  gap: 18px;
+}
+
+.room__hint {
+  min-height: 52px;
+  text-align: center;
+  color: var(--ink-soft);
+  font-size: 15px;
+  display: grid;
+  gap: 8px;
+  justify-items: center;
+}
+.room__hint p {
+  margin: 0;
+}
+.pill {
+  font-size: 12px;
+  padding: 4px 12px;
+  border-radius: 999px;
+  border: 1px solid var(--line);
+  background: var(--panel);
+}
+
+.floor {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 74px;
+  z-index: 0;
+  background: repeating-linear-gradient(90deg, rgba(0, 0, 0, 0.12) 0 2px, transparent 2px 96px),
+    linear-gradient(var(--wood-hi), var(--wood) 30%, var(--wood-2));
+  box-shadow: 0 -16px 34px rgba(0, 0, 0, 0.28);
+}
+
+/* ---------- the window ---------- */
+.window {
+  position: relative;
+  width: min(430px, 86vw);
+  z-index: 2;
+}
+
+.window__frame {
+  position: relative;
+  aspect-ratio: 1 / 1.12;
+  border: 14px solid var(--wood);
+  border-radius: 50% 50% 8px 8px / 34% 34% 8px 8px;
+  overflow: hidden;
+  background: #0b1226;
+  box-shadow: inset 0 0 0 3px var(--wood-hi), inset 0 12px 30px rgba(0, 0, 0, 0.35), 0 22px 44px rgba(0, 0, 0, 0.34);
+}
+
+.window__sill {
+  height: 16px;
+  width: calc(100% + 36px);
+  margin: -2px -18px 0;
+  border-radius: 4px;
+  background: linear-gradient(var(--wood-hi), var(--wood) 55%, var(--wood-2));
+  box-shadow: 0 8px 14px rgba(0, 0, 0, 0.35);
+}
+
+.mullion {
+  position: absolute;
+  background: linear-gradient(90deg, var(--wood-hi), var(--wood), var(--wood-2));
+  z-index: 6;
+  box-shadow: 0 0 6px rgba(0, 0, 0, 0.35);
+}
+.mullion--v {
+  left: calc(50% - 4px);
+  top: 0;
+  bottom: 0;
+  width: 8px;
+}
+.mullion--h {
+  top: 52%;
+  left: 0;
+  right: 0;
+  height: 8px;
+}
+
+/* the light that falls from the window onto the shelves */
+.window::after {
+  content: '';
+  position: absolute;
+  top: 78%;
+  left: -55%;
+  width: 210%;
+  height: 560px;
+  background: linear-gradient(180deg, var(--beam), transparent 85%);
+  clip-path: polygon(30% 0, 70% 0, 100% 100%, 0 100%);
+  mix-blend-mode: screen;
+  pointer-events: none;
+  z-index: 8;
+  transition: background 1.2s;
+}
+
+/* ---------- the sky ---------- */
+.sky {
+  position: absolute;
+  inset: 0;
+}
+.sky__layer {
+  position: absolute;
+  inset: 0;
+  transition: opacity 1.6s ease;
+}
+.sky__day {
+  background: linear-gradient(#4f9fe3 0%, #8fc7f0 52%, #e4f1f6 100%);
+}
+.sky__night {
+  background: linear-gradient(#04070f 0%, #0f1b3b 55%, #2a3c6e 100%);
+  opacity: 0;
+}
+.sky[data-theme='night'] .sky__night {
+  opacity: 1;
+}
+
+.stars {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  transition: opacity 1.6s;
+}
+.sky[data-theme='night'] .stars {
+  opacity: 1;
+}
+.stars i {
+  position: absolute;
+  border-radius: 50%;
+  background: #fff;
+  animation: twinkle 3s ease-in-out infinite;
+}
+.shooting {
+  position: absolute;
+  top: 12%;
+  left: 70%;
+  width: 70px;
+  height: 2px;
+  background: linear-gradient(90deg, #fff, transparent);
+  transform: rotate(32deg);
+  opacity: 0;
+  animation: shoot 11s 3s infinite;
+}
+
+.sun,
+.moon {
+  position: absolute;
+  transform: translate(-50%, -50%);
+  transition: left 1.8s cubic-bezier(0.4, 0.1, 0.2, 1), top 1.8s cubic-bezier(0.4, 0.1, 0.2, 1);
+}
+.sun {
+  width: 62px;
+  height: 62px;
+  border-radius: 50%;
+  background: radial-gradient(circle, #fffdf0 0 34%, #ffd95e 58%, rgba(255, 217, 94, 0) 72%);
+  box-shadow: 0 0 46px 20px rgba(255, 221, 120, 0.5);
+}
+.moon {
+  width: 54px;
+  height: 54px;
+  filter: drop-shadow(0 0 14px rgba(200, 215, 255, 0.55));
+}
+
+.cloud {
+  position: absolute;
+  height: 24px;
+  border-radius: 999px;
+  background: #fff;
+  opacity: 0.92;
+  filter: blur(0.6px);
+  transition: opacity 1.6s;
+  animation: drift 70s linear infinite;
+}
+.cloud::before,
+.cloud::after {
+  content: '';
+  position: absolute;
+  background: inherit;
+  border-radius: 50%;
+}
+.cloud::before {
+  width: 34px;
+  height: 34px;
+  left: 14px;
+  top: -16px;
+}
+.cloud::after {
+  width: 26px;
+  height: 26px;
+  right: 16px;
+  top: -11px;
+}
+.cloud--1 {
+  width: 96px;
+  top: 30%;
+  animation-delay: -12s;
+}
+.cloud--2 {
+  width: 70px;
+  top: 52%;
+  animation-duration: 95s;
+  animation-delay: -50s;
+}
+.cloud--3 {
+  width: 82px;
+  top: 16%;
+  animation-duration: 120s;
+  animation-delay: -80s;
+}
+.sky[data-theme='night'] .cloud {
+  opacity: 0.1;
+}
+
+/* little books that fly across the sky */
+.skybook {
+  position: absolute;
+  width: 24px;
+  height: 15px;
+  animation: fly 46s linear infinite, bob 3.2s ease-in-out infinite;
+  z-index: 3;
+}
+.skybook i {
+  position: absolute;
+  top: 0;
+  width: 12px;
+  height: 15px;
+  background: #b4472f;
+  border: 1px solid rgba(0, 0, 0, 0.25);
+  transition: background 1.4s;
+  animation: flap 0.55s ease-in-out infinite alternate;
+}
+.skybook i:first-child {
+  left: 0;
+  border-radius: 2px 0 0 2px;
+  transform-origin: right center;
+}
+.skybook i:last-child {
+  right: 0;
+  border-radius: 0 2px 2px 0;
+  transform-origin: left center;
+  animation-direction: alternate-reverse;
+}
+.sky[data-theme='night'] .skybook i {
+  background: #f1c96b;
+  box-shadow: 0 0 10px rgba(241, 201, 107, 0.8);
+}
+.skybook--1 {
+  top: 24%;
+}
+.skybook--2 {
+  top: 40%;
+  animation-delay: -20s, -1s;
+  transform: scale(0.8);
+}
+.skybook--3 {
+  top: 12%;
+  animation-delay: -34s, -2s;
+  transform: scale(0.65);
+}
+
+.skyline {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  width: 100%;
+  height: 22%;
+  z-index: 4;
+}
+
+@keyframes twinkle {
+  0%,
+  100% {
+    opacity: 0.25;
+  }
+  50% {
+    opacity: 1;
+  }
+}
+@keyframes shoot {
+  0% {
+    opacity: 0;
+    transform: translate(0, 0) rotate(32deg);
+  }
+  3% {
+    opacity: 1;
+  }
+  9% {
+    opacity: 0;
+    transform: translate(-120px, 75px) rotate(32deg);
+  }
+  100% {
+    opacity: 0;
+  }
+}
+@keyframes drift {
+  from {
+    left: -30%;
+  }
+  to {
+    left: 110%;
+  }
+}
+@keyframes fly {
+  from {
+    left: -12%;
+  }
+  to {
+    left: 110%;
+  }
+}
+@keyframes bob {
+  0%,
+  100% {
+    margin-top: 0;
+  }
+  50% {
+    margin-top: -8px;
+  }
+}
+@keyframes flap {
+  from {
+    transform: skewY(-18deg) scaleX(1);
+  }
+  to {
+    transform: skewY(18deg) scaleX(0.6);
+  }
+}
+
+.cases {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 54px 30px;
+  width: 100%;
+  margin-top: 14px;
+}
+@media (max-width: 1100px) {
+  .cases {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+@media (max-width: 700px) {
+  .cases {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 46px;
+  }
+}
