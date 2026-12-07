@@ -8,6 +8,10 @@ import { readJSON, writeJSON } from '@/lib/storage';
 import Room from './Room';
 import Toolbar from './Toolbar';
 import ModeSwitch from './ModeSwitch';
+import { matches } from '@/lib/search';
+import Bookcase from './Bookcase';
+import BookTooltip, { type HoverInfo } from './BookTooltip';
+import SearchBox from './SearchBox';
 
 export default function Library() {
   const [data, setData] = useState<LibraryData | null>(null);
@@ -46,12 +50,38 @@ export default function Library() {
     writeJSON('mode', m);
   }, []);
 
+  const [query, setQuery] = useState('');
+  const [hover, setHover] = useState<HoverInfo | null>(null);
+
+  // the shelves lean a few degrees toward the pointer
+  useEffect(() => {
+    let frame = 0;
+    const onMove = (e: PointerEvent) => {
+      cancelAnimationFrame(frame);
+      frame = requestAnimationFrame(() => {
+        const root = document.documentElement.style;
+        root.setProperty('--mx', String((e.clientX / window.innerWidth) * 2 - 1));
+        root.setProperty('--my', String((e.clientY / window.innerHeight) * 2 - 1));
+      });
+    };
+    window.addEventListener('pointermove', onMove);
+    return () => {
+      window.removeEventListener('pointermove', onMove);
+      cancelAnimationFrame(frame);
+    };
+  }, []);
+
+  const matchCount = useMemo(() => {
+    if (!data || !query.trim()) return null;
+    return data.sections.reduce((n, s) => n + s.books.filter((b) => matches(b, query)).length, 0);
+  }, [data, query]);
 
 
 
   return (
     <>
       <Toolbar>
+        <SearchBox value={query} onChange={setQuery} resultCount={matchCount} />
         <ModeSwitch mode={mode} onChange={changeMode} />
       </Toolbar>
 
@@ -60,12 +90,24 @@ export default function Library() {
         offline={source === 'offline'}
         hint={
           <p>
-            The shelves are being built…
+            Hover a book to see who wrote it. Click to open it.
           </p>
         }
       >
+        {data
+          ? data.sections.map((section) => (
+              <Bookcase
+                key={section.slug}
+                section={section}
+                query={query}
+                onHover={setHover}
+                onOpen={() => undefined}
+              />
+            ))
+          : Array.from({ length: 6 }, (_, i) => <div key={i} className="case case--skeleton" aria-hidden="true" />)}
       </Room>
 
+      <BookTooltip info={hover} />
 
 
     </>
