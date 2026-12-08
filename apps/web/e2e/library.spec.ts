@@ -1,4 +1,18 @@
 import { expect, test } from '@playwright/test';
+import library from '../src/data/library.json';
+
+test.beforeEach(async ({ page }) => {
+  await page.route('**/api/library', (route) =>
+    route.fulfill({ status: 200, contentType: 'application/json', body: JSON.stringify(library) }),
+  );
+  await page.route('**/api/me/**', (route) =>
+    route.fulfill({
+      status: 200,
+      contentType: 'application/json',
+      body: JSON.stringify({ favorites: [], progress: {}, notes: {} }),
+    }),
+  );
+});
 
 test('shelves, hover card, search and day/night', async ({ page }) => {
   await page.goto('/');
@@ -8,7 +22,7 @@ test('shelves, hover card, search and day/night', async ({ page }) => {
   await dune.hover();
   await expect(page.getByRole('tooltip')).toContainText('Frank Herbert');
 
-  await page.getByRole('button', { name: 'Night' }).click();
+  await page.getByRole('button', { name: 'Night', exact: true }).click();
   await expect(page.locator('html')).toHaveAttribute('data-theme', 'night');
   await page.getByRole('button', { name: 'Day', exact: true }).click();
   await expect(page.locator('html')).toHaveAttribute('data-theme', 'day');

@@ -1,12 +1,20 @@
 // @vitest-environment jsdom
 import { act, cleanup, fireEvent, render, screen, within } from '@testing-library/react';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
+import library from '@/data/library.json';
 import Library from './Library';
 
 beforeEach(() => {
   vi.useFakeTimers({ shouldAdvanceTime: true });
-  // no API in tests: the room must fall back to the bundled books
-  vi.stubGlobal('fetch', vi.fn().mockRejectedValue(new Error('offline')));
+  vi.stubGlobal(
+    'fetch',
+    vi.fn().mockImplementation((url: string) =>
+      Promise.resolve({
+        ok: true,
+        json: () => Promise.resolve(url.endsWith('/library') ? library : { favorites: [], progress: {}, notes: {} }),
+      }),
+    ),
+  );
   window.matchMedia = ((q: string) => ({ matches: false, media: q, addEventListener() {}, removeEventListener() {} })) as never;
   window.localStorage.clear();
 });
@@ -24,12 +32,43 @@ async function mount() {
 }
 
 describe('Library room', () => {
-  it('renders 6 bookcases with 36 real books and says it is offline', async () => {
+  it('renders books returned by the API', async () => {
     await mount();
     expect(screen.getAllByRole('region').length).toBe(6);
     expect(screen.getAllByRole('button', { name: /Open this book/ })).toHaveLength(36);
-    expect(screen.getByText(/bundled shelf/)).toBeTruthy();
     expect(screen.getByRole('button', { name: /^Dune by Frank Herbert, 1965/ })).toBeTruthy();
+  });
+
+  it('does not show bundled books when the API is unavailable', async () => {
+    vi.stubGlobal('fetch', vi.fn().mockRejectedValue(new Error('API unavailable')));
+    await mount();
+    expect(screen.getByRole('alert').textContent).toContain('API unavailable');
+    expect(screen.queryAllByRole('button', { name: /Open this book/ })).toHaveLength(0);
+  });
+
+  it('uses the API response instead of a local default', async () => {
+    const apiLibrary = {
+      sections: [
+        {
+          ...library.sections[0],
+          slug: 'api-section',
+          name: 'API section',
+          books: [{ ...library.sections[0].books[0], slug: 'api-only-book', title: 'API-only book' }],
+        },
+      ],
+    };
+    vi.stubGlobal(
+      'fetch',
+      vi.fn().mockImplementation((url: string) =>
+        Promise.resolve({
+          ok: true,
+          json: () => Promise.resolve(url.endsWith('/library') ? apiLibrary : { favorites: [], progress: {}, notes: {} }),
+        }),
+      ),
+    );
+    await mount();
+    expect(screen.getByRole('button', { name: /^API-only book/ })).toBeTruthy();
+    expect(screen.queryByRole('button', { name: /^Dune/ })).toBeNull();
   });
 
   it('switches between day and night and remembers it', async () => {

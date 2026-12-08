@@ -54,14 +54,6 @@
 .room__hint p {
   margin: 0;
 }
-.pill {
-  font-size: 12px;
-  padding: 4px 12px;
-  border-radius: 999px;
-  border: 1px solid var(--line);
-  background: var(--panel);
-}
-
 .floor {
   position: absolute;
   left: 0;

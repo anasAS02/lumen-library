@@ -1,4 +1,4 @@
-// Copies the canonical data/library.json into the API (seed) and the web app (offline fallback).
+// Copies the canonical data/library.json into the API seed and the web app's API test fixture.
 import { copyFileSync, mkdirSync } from 'node:fs';
 import { dirname, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';

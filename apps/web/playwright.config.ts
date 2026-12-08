@@ -1,6 +1,6 @@
 import { defineConfig } from '@playwright/test';
 
-// Starts the web app only. The room falls back to the bundled books, so no API or database is needed.
+// Starts the web app only; e2e tests provide API responses without a database.
 export default defineConfig({
   testDir: './e2e',
   timeout: 30_000,

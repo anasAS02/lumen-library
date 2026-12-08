@@ -1,7 +1,7 @@
 'use client';
 
 import { useCallback, useEffect, useMemo, useState } from 'react';
-import { fetchLibrary, type DataSource } from '@/lib/api';
+import { fetchLibrary } from '@/lib/api';
 import type { Book, LibraryData, Section } from '@/lib/types';
 import { skyState, type Mode } from '@/lib/sky';
 import { readJSON, writeJSON } from '@/lib/storage';
@@ -21,15 +21,17 @@ import ReadingList, { type ListedBook } from './ReadingList';
 
 export default function Library() {
   const [data, setData] = useState<LibraryData | null>(null);
-  const [source, setSource] = useState<DataSource>('api');
+  const [loadError, setLoadError] = useState<string | null>(null);
 
   useEffect(() => {
     let alive = true;
-    fetchLibrary().then((r) => {
-      if (!alive) return;
-      setData(r.data);
-      setSource(r.source);
-    });
+    fetchLibrary()
+      .then((library) => {
+        if (alive) setData(library);
+      })
+      .catch((error: unknown) => {
+        if (alive) setLoadError(error instanceof Error ? error.message : String(error));
+      });
     return () => {
       alive = false;
     };
@@ -132,11 +134,11 @@ export default function Library() {
 
       <Room
         sky={sky}
-        offline={source === 'offline'}
         hint={
-          <p>
-            Hover a book to see who wrote it. Click to open it.
-          </p>
+          <>
+            <p>Hover a book to see who wrote it. Click to open it.</p>
+            {loadError ? <p role="alert">Could not load books from the API: {loadError}</p> : null}
+          </>
         }
       >
         {data
@@ -150,7 +152,9 @@ export default function Library() {
                 onOpen={openBook}
               />
             ))
-          : Array.from({ length: 6 }, (_, i) => <div key={i} className="case case--skeleton" aria-hidden="true" />)}
+          : loadError
+            ? null
+            : Array.from({ length: 6 }, (_, i) => <div key={i} className="case case--skeleton" aria-hidden="true" />)}
       </Room>
 
       <BookTooltip info={hover} />

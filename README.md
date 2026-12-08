@@ -19,8 +19,10 @@ npm run dev              # API on :4000, web on :3000
 
 Open http://localhost:3000.
 
-**No database yet?** The web app falls back to a bundled copy of the same data, so the room still renders.
-Favorites, notes and progress are then kept in the browser only (and sync to the API once it is reachable).
+The room loads books from the API. Make sure PostgreSQL is running, the database is seeded, and the API is
+reachable through the web app's `/api` proxy; set `API_ORIGIN` to the NestJS API origin outside local development.
+If the API is unavailable, the room reports the loading error
+instead of displaying a bundled copy. Favorites, notes and progress are kept in the browser and sync to the API when reachable.
 
 ## What you can do
 
@@ -42,8 +44,8 @@ Favorites, notes and progress are then kept in the browser only (and sync to the
 ```
 apps/api   NestJS: /api/library, /api/books, /api/sections, /api/me/*, /api/health, Prisma schema + seed
 apps/web   Next.js: the 3D room (CSS 3D transforms, no WebGL needed)
-data/      library.json is the single source of truth for the books
-scripts/   sync-data.mjs copies it to the seed and to the web fallback
+data/      library.json is the single source of truth for the seed and API test fixture
+scripts/   sync-data.mjs copies it to the API seed and the web app's API test fixture
 ```
 
 Edit `data/library.json`, then `npm run sync:data` and `npm run db:seed`.
