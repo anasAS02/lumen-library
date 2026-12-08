@@ -14,6 +14,10 @@ import BookTooltip, { type HoverInfo } from './BookTooltip';
 import SearchBox from './SearchBox';
 import Reader from './Reader';
 import { pageKinds, buildLeaves } from '@/lib/leaves';
+import { useMyState } from '@/lib/useMyState';
+import { createPaperSound } from '@/lib/sound';
+import IconButton from './IconButton';
+import ReadingList, { type ListedBook } from './ReadingList';
 
 export default function Library() {
   const [data, setData] = useState<LibraryData | null>(null);
@@ -88,12 +92,42 @@ export default function Library() {
   const openBook = useCallback((book: Book) => setOpenSlug(book.slug), []);
   const leafCount = useMemo(() => buildLeaves(pageKinds({ excerpt: null })).length, []);
 
+  const mine = useMyState();
+  const favorites = useMemo(() => new Set(mine.favorites), [mine.favorites]);
+  const [muted, setMuted] = useState(false);
+  const [listOpen, setListOpen] = useState(false);
+  const sound = useMemo(() => createPaperSound(), []);
+
+  useEffect(() => {
+    const saved = readJSON<boolean>('muted', false);
+    setMuted(saved);
+    sound.setMuted(saved);
+  }, [sound]);
+
+  const toggleMuted = useCallback(() => {
+    setMuted((m) => {
+      sound.setMuted(!m);
+      writeJSON('muted', !m);
+      return !m;
+    });
+  }, [sound]);
+
+  const listed: ListedBook[] = mine.favorites.flatMap((slug) => {
+    const hit = index.get(slug);
+    return hit ? [{ book: hit.book, sectionName: hit.section.name, progress: mine.progress[slug] ?? 0 }] : [];
+  });
 
   return (
     <>
       <Toolbar>
         <SearchBox value={query} onChange={setQuery} resultCount={matchCount} />
         <ModeSwitch mode={mode} onChange={changeMode} />
+        <IconButton label={muted ? 'Turn page sounds on' : 'Turn page sounds off'} pressed={!muted} onClick={toggleMuted}>
+          {muted ? '🔇' : '🔊'}
+        </IconButton>
+        <IconButton label="Your reading list" badge={mine.favorites.length} onClick={() => setListOpen(true)}>
+          🔖
+        </IconButton>
       </Toolbar>
 
       <Room
@@ -111,6 +145,7 @@ export default function Library() {
                 key={section.slug}
                 section={section}
                 query={query}
+                favorites={favorites}
                 onHover={setHover}
                 onOpen={openBook}
               />
@@ -127,9 +162,27 @@ export default function Library() {
           section={opened.section}
           onClose={() => setOpenSlug(null)}
           onOpenOther={setOpenSlug}
+          sound={sound}
+          favorite={favorites.has(opened.book.slug)}
+          onToggleFavorite={() => mine.toggleFavorite(opened.book.slug)}
+          note={mine.notes[opened.book.slug]}
+          onNote={(text) => mine.setNote(opened.book.slug, text)}
+          initialLeaf={mine.progress[opened.book.slug]}
+          onProgress={(leaf) => mine.setProgress(opened.book.slug, leaf)}
         />
       ) : null}
 
+      {listOpen ? (
+        <ReadingList
+          items={listed}
+          leafCount={leafCount}
+          onClose={() => setListOpen(false)}
+          onOpen={(slug) => {
+            setListOpen(false);
+            setOpenSlug(slug);
+          }}
+        />
+      ) : null}
     </>
   );
 }
