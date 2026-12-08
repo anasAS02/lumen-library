@@ -12,6 +12,8 @@ import { matches } from '@/lib/search';
 import Bookcase from './Bookcase';
 import BookTooltip, { type HoverInfo } from './BookTooltip';
 import SearchBox from './SearchBox';
+import Reader from './Reader';
+import { pageKinds, buildLeaves } from '@/lib/leaves';
 
 export default function Library() {
   const [data, setData] = useState<LibraryData | null>(null);
@@ -76,6 +78,15 @@ export default function Library() {
     return data.sections.reduce((n, s) => n + s.books.filter((b) => matches(b, query)).length, 0);
   }, [data, query]);
 
+  const [openSlug, setOpenSlug] = useState<string | null>(null);
+  const index = useMemo(() => {
+    const map = new Map<string, { book: Book; section: Section }>();
+    data?.sections.forEach((section) => section.books.forEach((book) => map.set(book.slug, { book, section })));
+    return map;
+  }, [data]);
+  const opened = openSlug ? index.get(openSlug) : undefined;
+  const openBook = useCallback((book: Book) => setOpenSlug(book.slug), []);
+  const leafCount = useMemo(() => buildLeaves(pageKinds({ excerpt: null })).length, []);
 
 
   return (
@@ -101,7 +112,7 @@ export default function Library() {
                 section={section}
                 query={query}
                 onHover={setHover}
-                onOpen={() => undefined}
+                onOpen={openBook}
               />
             ))
           : Array.from({ length: 6 }, (_, i) => <div key={i} className="case case--skeleton" aria-hidden="true" />)}
@@ -109,6 +120,15 @@ export default function Library() {
 
       <BookTooltip info={hover} />
 
+      {opened ? (
+        <Reader
+          key={opened.book.slug}
+          book={opened.book}
+          section={opened.section}
+          onClose={() => setOpenSlug(null)}
+          onOpenOther={setOpenSlug}
+        />
+      ) : null}
 
     </>
   );
